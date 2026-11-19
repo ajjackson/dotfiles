@@ -1224,7 +1224,7 @@ extension, but I don't have a package for that.)
 The code lives in =~/.emacs.d/lisp=
 
 #+begin_src elisp :tangle "emacs/.emacs.d/lisp/gibbs2.el" :mkdirp yes
-  ;;;;; Custom colouring for GIBBS2 files (from guide at http://ergoemacs.org/emacs/elisp_syntax_coloring.html)
+  ;;;;; Custom colouring for GIBBS2 files (from guide at http://ergoemacs.org/emacs/elisp_syntax_coloring.html)  -*- lexical-binding: t; -*-
 
   ;; define keyword classes
   (setq gibbs2-keywords
