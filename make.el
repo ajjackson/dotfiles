@@ -1,4 +1,6 @@
 #! /usr/bin/env -S emacs -Q --script
+(require 'org)
+(require 'ob)
 
 (let* ((org-confirm-babel-evaluate nil)
        (this-file (or load-file-name buffer-file-name))
