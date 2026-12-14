@@ -8,6 +8,17 @@ This file requires the variable "system" to be set and a few
 functions/macros created by calling the relevant block in
 [[file:dotfiles.org][dotfiles.org]].
 
+* Header
+Enable lexical binding or we get annoying warnings
+
+#+begin_src elisp :tangle "emacs/.emacs.d/init.el" :mkdirp yes :padline no
+  ;; -*- lexical-binding: t; -*-
+#+end_src
+
+#+begin_src elisp :tangle emacs/.emacs.d/early-init.el :padline no
+  ;; -*- lexical-binding: t; -*-
+#+end_src
+
 * Packaging setup
   :PROPERTIES:
   :header-args: :tangle "emacs/.emacs.d/init.el" :mkdirp yes
