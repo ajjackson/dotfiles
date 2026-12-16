@@ -1431,12 +1431,23 @@ tango and my i3/alacrittys themes.
     setw -g mode-style 'fg=white bg=blue'
 #+END_SRC
 
+And some additional magic to show status from my custon pi extension:
+#+BEGIN_SRC conf
+  set -g window-status-format "#I:#{?@pi_status_inactive,#{@pi_status_inactive} ,}#W#{?window_flags,#{window_flags}, }"
+  set -g window-status-current-format "#I:#{?@pi_status_active,#{@pi_status_active} ,}#W#{?window_flags,#{window_flags}, }"
+
+  # Aggregate containerized pi pane statuses per window into @pi_status (requires tmux 3.2+)
+  set-hook -g pane-title-changed 'run-shell -b "if [ -x \"\$HOME/.local/bin/pi-status\" ]; then \"\$HOME/.local/bin/pi-status\" #{?hook_window,#{hook_window},#{window_id}}; fi"'
+  set-hook -g after-kill-pane 'run-shell -b "if [ -x \"\$HOME/.local/bin/pi-status\" ]; then \"\$HOME/.local/bin/pi-status\" #{?hook_window,#{hook_window},#{window_id}}; fi"'
+  set-hook -g pane-died 'run-shell -b "if [ -x \"\$HOME/.local/bin/pi-status\" ]; then \"\$HOME/.local/bin/pi-status\" #{?hook_window,#{hook_window},#{window_id}}; fi"'
+  set-hook -g pane-exited 'run-shell -b "if [ -x \"\$HOME/.local/bin/pi-status\" ]; then \"\$HOME/.local/bin/pi-status\" #{?hook_window,#{hook_window},#{window_id}}; fi"'
+#+END_SRC
+
 Add hostname to status so it's easier to understand how multiple tmux
 instances fit together.
 #+BEGIN_SRC conf
 set -g status-left " #S #(hostname)  "
 #+END_SRC
-
 
 Make history longer so program output doesn't clobber useful stuff.
 #+BEGIN_SRC conf
@@ -1532,14 +1543,15 @@ reserved, so `tmx CMD` gives some tool for session management. Use
     exec tmux -L "$SOCKET" new-session -A -s "$session" \; \
       set -g status off \; \
       set -g pane-border-status off \; \
-      set -g set-titles off \; \
+      set -g set-titles on \; \
+      set -g set-titles-string "#{pane_title}" \; \
       set -g bell-action none \; \
       set -g prefix None \; \
       unbind-key -a \; \
       set -g default-terminal "screen-256color" \; \
       set -g history-limit 100000 \; \
       set -s set-clipboard on \; \
-      set -as terminal-features ',*:clipboard' \; \
+      set -as terminal-features ',*:clipboard,title' \; \
       set -as terminal-overrides ',*:Ms=\E]52;%p1%s;%p2%s\007' \; \
       setw -g mode-keys emacs \; \
       set -g mouse on \; \
